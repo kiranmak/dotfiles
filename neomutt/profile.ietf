@@ -1,0 +1,10 @@
+# vim: filetype=muttrc
+
+unmailboxes *
+set realname = "Kiran "
+set folder = ~/Work/Github/IETF/mboxes
+set spoolfile = "+INBOX"
+#mailboxes +INBOX +ipv6
+
+named-mailboxes "--IPv6" =ipv6.mbox
+

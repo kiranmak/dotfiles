@@ -1,0 +1,33 @@
+# vim: filetype=muttrc
+
+unmailboxes *
+set realname = "Kiran "
+#set imap_pass = "ggduvigcbrlu"
+#set imap_user = "kiran.ietf@gmail.com"
+#set folder = "imaps://kiran.ietf@gmail.com:993"
+#set folder = ~/Work/Github/IETF/gmail.ietf
+#set spoolfile = "+INBOX"
+
+#set mbox_type      = "Maildir"
+set folder         = "~/Work/Github/IETF"
+set spoolfile      = "+gmail.ietf/Inbox"
+set header_cache   = ~/.mutt/cache/headers
+set message_cachedir = ~/.mutt/cache/bodies
+
+#Mailboxes to show in the sidebar.
+mailboxes  =gmail.ietf/IPv6 =gmail.ietf/Inbox
+
+named-mailboxes " IPV6" =gmail.ietf/IPv6
+named-mailboxes "Inbox" =gmail.ietf/Inbox
+
+# -------------------------------------------------------------------------
+# Name: virtual-mailboxes
+# -------------------------------------------------------------------------
+
+#virtual-mailboxes " HBH"    "notmuch://?query=subject:hbh OR CRH"
+#virtual-mailboxes "HomeNeT" "notmuch://?query=to:{homenet@ietf.org}"
+# virtual-mailboxes "E-Mails von heute" "notmuch://?query=date:today"
+# virtual-mailboxes "E-Mails von gestern" "notmuch://?query=date:yesterday"
+# virtual-mailboxes "E-Mails von dieser Woche" "notmuch://?query=date:week.."
+# virtual-mailboxes "E-Mails von diesem Monat" "notmuch://?query=date:month.."
+

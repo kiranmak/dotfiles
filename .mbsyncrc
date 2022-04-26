@@ -1,0 +1,64 @@
+SyncState *
+
+# ACCOUNT INFORMATION
+IMAPAccount gmail.ietf
+Host imap.gmail.com
+User xxxxxx@gmail.com
+Port 993
+Pass 16-char app password
+SSLType IMAPS
+SSLVersions TLSv1.3
+AuthMechs LOGIN
+CertificateFile ~/.config/neomutt/gmail.crt
+
+# REMOTE STORAGE (USE THE IMAP ACCOUNT SPECIFIED ABOVE)
+IMAPStore gmail-remote
+Account gmail.ietf
+
+# LOCAL STORAGE (CREATE DIRECTORIES with mkdir -p ~/Maildir/gmail)
+MaildirStore gmail-local
+Path  ~/Work/Github/IETF/gmail.ietf
+Inbox ~/Work/Github/IETF/gmail.ietf/INBOX
+
+Channel gmail-inbox
+Far :gmail-remote:
+Near :gmail-local:
+Patterns "INBOX"
+Create Both
+Expunge Both
+SyncState *
+
+Channel gmail-sent
+Far :gmail-remote:"[Gmail]/Sent Mail"
+Near :gmail-local:"Sent Mail"
+Create Both
+Expunge Both
+SyncState *
+
+Channel gmail-all
+Far :gmail-remote:"[Gmail]/All Mail"
+Near :gmail-local:"All Mail"
+Create Both
+Expunge Both
+SyncState *
+
+Channel gmail-starred
+Far :gmail-remote:"[Gmail]/Starred"
+Near :gmail-local:"Starred"
+Create Both
+Expunge Both
+SyncState *
+
+Channel gmail-trash
+Far :gmail-remote:"[Gmail]/Trash"
+Near :gmail-local:"Trash"
+Create Both
+Expunge Both
+SyncState *
+
+Group gmail.ietf
+Channel gmail-inbox
+#Channel gmail-sent
+#Channel gmail-trash
+#Channel gmail-all
+#Channel gmail-starred
