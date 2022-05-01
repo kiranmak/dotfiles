@@ -9,16 +9,33 @@ set realname = "Kiran "
 #set spoolfile = "+INBOX"
 
 #set mbox_type      = "Maildir"
-set folder         = "~/Work/Github/IETF"
+set folder         = "~/Github/IETF"
 set spoolfile      = "+gmail.ietf/Inbox"
 set header_cache   = ~/.mutt/cache/headers
 set message_cachedir = ~/.mutt/cache/bodies
 
 #Mailboxes to show in the sidebar.
-mailboxes  =gmail.ietf/IPv6 =gmail.ietf/Inbox
+mailboxes  =gmail.ietf/IPv6/IPv6.mbox =gmail.ietf/Inbox
 
-named-mailboxes " IPV6" =gmail.ietf/IPv6
+named-mailboxes " IPV6" =gmail.ietf/IPv6/IPv6.mbox
 named-mailboxes "Inbox" =gmail.ietf/Inbox
+
+subscribe ipv6@ietf.org v6ops@ietf.org spring@ietf.org
+color index color73 default "~C ipv6@ietf.org | ~C spring@ietf.org | ~C v6ops@ietf.org"
+color index brightcolor73 default "~N (~C v6ops@ietf.org | ~C spring@ietf.org | ~C ipv6@ietf.org)"
+
+subscribe iotops@ietf.org
+color index color42 default "~C iotops@ietf.org"
+color index brightcolor42 default "~N ~C iotops@ietf.org"
+
+subscribe riak-users@lists.basho.com
+color index color30 default "~C riak-users@lists.basho.com"
+color index brightcolor30 default "~N ~C riak-users@lists.basho.com"
+
+subscribe mpls@ietf.org teas@ietf.org
+color index color3 default "~C mpls@ietf.org | ~C teas@ietf.org"
+color index brightcolor3 default "~N (~C mpls@ietf.org | ~C teas@ietf.org)"
+
 
 # -------------------------------------------------------------------------
 # Name: virtual-mailboxes

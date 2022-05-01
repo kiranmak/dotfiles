@@ -117,15 +117,15 @@ source "$OSH"/oh-my-bash.sh
 # alias bashconfig="mate ~/.bashrc"
 # alias ohmybash="mate ~/.oh-my-bash"
   alias DOTF="~/Github/dotfiles"
-  alias ietf="cd ~/Github/ietf/mail"
+  alias ietf="cd ~/Github/ietf/gmail.ietf"
   alias bashconfig="vi ~/.bashrc"
   alias mybash="vi $OSH/../my_bashrc"
   alias hub="cd ~/Work/Github/"
   alias qgg="ssh kiran@172.16.233.130"
   alias frr="ssh kiran@172.16.233.131"
   alias vmqg="vmrun start   ~/Virtual\ Machines.localized/NewIP-Quagga.vmwarevm/NewIP-Quagga.vmx nogui"
-  export CLAB_WORKDIR=~/Work/Github/clab
-  alias ietf="/Users/kiran/Work/Github/ietf"
+  export CLAB_WORKDIR=~/Github/clab
+  export BASE=~/Github/dotfiles
 
 PATH="/Users/kiran/perl5/bin${PATH:+:${PATH}}"; export PATH;
 PERL5LIB="/Users/kiran/perl5/lib/perl5${PERL5LIB:+:${PERL5LIB}}"; export PERL5LIB;PERL_LOCAL_LIB_ROOT="/Users/kiran/perl5${PERL_LOCAL_LIB_ROOT:+:${PERL_LOCAL_LIB_ROOT}}"; export PERL_LOCAL_LIB_ROOT;

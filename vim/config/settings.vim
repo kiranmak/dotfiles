@@ -2,7 +2,7 @@ set encoding=utf-8                    " In case $LANG doesn't have a sensible va
 
 syntax on                             " Syntax highlighting.
 set background=dark                   " Inquiring plugins want to know.
-color blackboard                      " Default color scheme.
+"color blackboard                      " Default color scheme.
 
 set backspace=indent,eol,start        " Allow backspacing over everything in insert mode.
 set fillchars=vert:\                  " No pipes in vertical split separators.
@@ -33,14 +33,14 @@ set shortmess-=S                      " Show result counts like '[1/4]'. Vim 8.1
 " Can autocomplete CSS classes etc with dashes.
 " Also changes the "w" small word motion not to stop at dashes,
 " but use https://github.com/henrik/CamelCaseMotion for that.
-set iskeyword+=-
+"set iskeyword+=-
 
 " More persistent command history.
-set history=10000
+set history=1000
 
 " Hide away backup and swap files.
-set backupdir=~/.vim/backup
-set directory=~/.vim/backup
+" set backupdir=~/.vim/backup
+" set directory=~/.vim/backup
 
 " Reload file without prompting if it has changed on disk.
 " Will still prompt if there is unsaved text in the buffer.
@@ -53,14 +53,14 @@ au WinEnter,BufWinEnter,CursorHold * silent! checktime
 
 " Automatically save changes before switching buffer with some
 " commands, like :cnfile.
-set autowrite
+"set autowrite
 
 " Autosave.
 " http://vim.wikia.com/wiki/Auto_save_files_when_focus_is_lost
-au BufLeave,FocusLost * silent! wa
+"au BufLeave,FocusLost * silent! wa
 
 " Treat Nunjucks as HTML. (Templates used with e.g. the Eleventy blog engine.)
-au BufRead,BufNewFile *.njk setfiletype html
+"au BufRead,BufNewFile *.njk setfiletype html
 
-set exrc   " Enable per-directory .vimrc files.
-set secure " Disable unsafe commands in per-directory .vimrc files.
+" set exrc   " Enable per-directory .vimrc files.
+" set secure " Disable unsafe commands in per-directory .vimrc files.

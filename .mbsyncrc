@@ -3,13 +3,15 @@ SyncState *
 # ACCOUNT INFORMATION
 IMAPAccount gmail.ietf
 Host imap.gmail.com
-User xxxxxx@gmail.com
-Port 993
-Pass 16-char app password
+User kiran.ietf@gmail.com
+#Port 993
+#Pass "nhxzitgdyfbbelab"
+Pass "dssecgzzspvtcydu"
 SSLType IMAPS
-SSLVersions TLSv1.3
-AuthMechs LOGIN
-CertificateFile ~/.config/neomutt/gmail.crt
+#SSLVersions TLSv1.3
+#AuthMechs LOGIN
+#CertificateFile ~/.config/neomutt/gmail.crt
+CertificateFile /etc/ssl/certs/ca-certificates.crt
 
 # REMOTE STORAGE (USE THE IMAP ACCOUNT SPECIFIED ABOVE)
 IMAPStore gmail-remote
@@ -17,41 +19,41 @@ Account gmail.ietf
 
 # LOCAL STORAGE (CREATE DIRECTORIES with mkdir -p ~/Maildir/gmail)
 MaildirStore gmail-local
-Path  ~/Work/Github/IETF/gmail.ietf
-Inbox ~/Work/Github/IETF/gmail.ietf/INBOX
+Path  ~/Github/IETF/gmail.ietf
+Inbox ~/Github/IETF/gmail.ietf/INBOX
 
 Channel gmail-inbox
-Far :gmail-remote:
-Near :gmail-local:
+Master :gmail-remote:
+Slave :gmail-local:
 Patterns "INBOX"
 Create Both
 Expunge Both
 SyncState *
 
 Channel gmail-sent
-Far :gmail-remote:"[Gmail]/Sent Mail"
-Near :gmail-local:"Sent Mail"
+Master :gmail-remote:"[Gmail]/Sent Mail"
+Slave :gmail-local:"Sent Mail"
 Create Both
 Expunge Both
 SyncState *
 
 Channel gmail-all
-Far :gmail-remote:"[Gmail]/All Mail"
-Near :gmail-local:"All Mail"
+Master :gmail-remote:"[Gmail]/All Mail"
+Slave :gmail-local:"All Mail"
 Create Both
 Expunge Both
 SyncState *
 
 Channel gmail-starred
-Far :gmail-remote:"[Gmail]/Starred"
-Near :gmail-local:"Starred"
+Master :gmail-remote:"[Gmail]/Starred"
+Slave :gmail-local:"Starred"
 Create Both
 Expunge Both
 SyncState *
 
 Channel gmail-trash
-Far :gmail-remote:"[Gmail]/Trash"
-Near :gmail-local:"Trash"
+Master :gmail-remote:"[Gmail]/Trash"
+Slave :gmail-local:"Trash"
 Create Both
 Expunge Both
 SyncState *
