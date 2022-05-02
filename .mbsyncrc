@@ -5,8 +5,8 @@ IMAPAccount gmail.ietf
 Host imap.gmail.com
 User kiran.ietf@gmail.com
 #Port 993
-#Pass "nhxzitgdyfbbelab"
-Pass "dssecgzzspvtcydu"
+#Pass "<>"
+Pass "<>"
 SSLType IMAPS
 #SSLVersions TLSv1.3
 #AuthMechs LOGIN
