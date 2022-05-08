@@ -1,0 +1,42 @@
+# vim: filetype=muttrc
+
+unmailboxes *
+set realname = "Kiran "
+
+#set mbox_type      = "Maildir"
+set folder         = "~/Github/ietf/gmail.ietf"
+set spoolfile      = "+INBOX"
+set header_cache   = ~/.mutt/cache/headers
+set message_cachedir = ~/.mutt/cache/bodies
+
+#Mailboxes to show in the sidebar.
+mailboxes  =INBOX
+
+#  `tree ~/Github/ietf/gmail.ietf/IPv6 -l -I "*.mbox" -afin --noreport | awk '{if(NR>1)print}' | tr '\n' ' '`
+named-mailboxes "IETF-Inbox"  =INBOX
+named-mailboxes "IPv6"  =Archives/ipv6
+named-mailboxes "HomeNet"  =Archives/homenet
+
+subscribe ipv6@ietf.org v6ops@ietf.org spring@ietf.org
+color index red default "~C ipv6@ietf.org | ~C spring@ietf.org | ~C v6ops@ietf.org"
+color index brightyellow default "~N (~C v6ops@ietf.org | ~C spring@ietf.org | ~C ipv6@ietf.org)"
+
+subscribe iotops@ietf.org
+color index color42 default "~C iotops@ietf.org"
+color index brightcolor42 default "~N ~C iotops@ietf.org"
+
+subscribe mpls@ietf.org teas@ietf.org
+color index color3 default "~C mpls@ietf.org | ~C teas@ietf.org"
+color index brightcolor3 default "~N (~C mpls@ietf.org | ~C teas@ietf.org)"
+
+
+# -------------------------------------------------------------------------
+# Name: virtual-mailboxes
+# -------------------------------------------------------------------------
+
+#virtual-mailboxes " HBH"    "notmuch://?query=subject:compressed"
+#virtual-mailboxes "HomeNeT" "notmuch://?query=to:homenet@ietf.org"
+#virtual-mailboxes "IotOPS" "notmuch://?query=to:iotops@ietf.org"
+#virtual-mailboxes "mpls" "notmuch://?query=to:mpls@ietf.org"
+#virtual-mailboxes "v6ops" "notmuch://?query=to:v6ops@ietf.org"
+

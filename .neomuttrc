@@ -6,6 +6,10 @@ source ~/.config/neomutt/mappings
 
 # Accounts
 
+#source ~/.config/neomutt/profile.ietf
+#folder-hook $folder 'source ~/.config/neomutt/profile.ietf'
+#folder-hook $folder/* 'set index_format="%[!%y-%m-%d] [%Z] %-25.25F %s "'
+
 source ~/.config/neomutt/profile.gmail
 folder-hook $folder 'source ~/.config/neomutt/profile.gmail'
 

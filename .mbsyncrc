@@ -5,8 +5,8 @@ IMAPAccount gmail.ietf
 Host imap.gmail.com
 User kiran.ietf@gmail.com
 #Port 993
-#Pass "<>"
-Pass "<>"
+#Pass "nhxzitgdyfbbelab"
+Pass "dssecgzzspvtcydu"
 SSLType IMAPS
 #SSLVersions TLSv1.3
 #AuthMechs LOGIN
@@ -30,37 +30,5 @@ Create Both
 Expunge Both
 SyncState *
 
-Channel gmail-sent
-Master :gmail-remote:"[Gmail]/Sent Mail"
-Slave :gmail-local:"Sent Mail"
-Create Both
-Expunge Both
-SyncState *
-
-Channel gmail-all
-Master :gmail-remote:"[Gmail]/All Mail"
-Slave :gmail-local:"All Mail"
-Create Both
-Expunge Both
-SyncState *
-
-Channel gmail-starred
-Master :gmail-remote:"[Gmail]/Starred"
-Slave :gmail-local:"Starred"
-Create Both
-Expunge Both
-SyncState *
-
-Channel gmail-trash
-Master :gmail-remote:"[Gmail]/Trash"
-Slave :gmail-local:"Trash"
-Create Both
-Expunge Both
-SyncState *
-
 Group gmail.ietf
 Channel gmail-inbox
-#Channel gmail-sent
-#Channel gmail-trash
-#Channel gmail-all
-#Channel gmail-starred
