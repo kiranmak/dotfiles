@@ -60,5 +60,7 @@ au WinEnter,BufWinEnter,CursorHold * silent! checktime
 " Treat Nunjucks as HTML. (Templates used with e.g. the Eleventy blog engine.)
 "au BufRead,BufNewFile *.njk setfiletype html
 
+au BufNewFile,BufRead *.km set filetype=kmtext
+
 " set exrc   " Enable per-directory .vimrc files.
 " set secure " Disable unsafe commands in per-directory .vimrc files.
