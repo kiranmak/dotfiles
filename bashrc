@@ -5,7 +5,7 @@ case $- in
 esac
 
 # Path to your oh-my-bash installation.
-export OSH=/mnt/d/Github/dotfiles/.oh-my-bash
+export OSH=~/Github/dotfiles/.oh-my-bash
 
 # Set name of the theme to load. Optionally, if you set this to "random"
 # it'll load a random theme each time that oh-my-bash is loaded.
@@ -119,15 +119,26 @@ source "$OSH"/oh-my-bash.sh
   export DOTF=~/Github/dotfiles
   alias ietf="cd ~/Github/ietf/gmail.ietf"
   alias bashconfig="vi ~/.bashrc"
-  alias mybash="vi $OSH/../my_bashrc"
-  alias hub="cd ~/Work/Github/"
+  alias mybash="vi $OSH/../bashrc"
+  alias hub="cd ~/Github/"
+  alias ocn="cd ~/Github/IETF/ocn"
+  export CLAB_WORKDIR=~/Github/clab
+
+if [[ "$OSTYPE" == "linux-gnu"* ]]; then
+    # ubuntu stuff
+    export CLAB_WORKDIR=~/Github/clab
+
+elif [[ "$OSTYPE" == "darwin"* ]]; then
+  PATH="/Users/kiran/Work/perl5/bin${PATH:+:${PATH}}"; export PATH;
+  PERL5LIB="/Users/kiran/Work/perl5/lib/perl5${PERL5LIB:+:${PERL5LIB}}";
+  export PERL5LIB;
+  PERL_LOCAL_LIB_ROOT="/Users/kiran/Work/perl5${PERL_LOCAL_LIB_ROOT:+:${PERL_LOCAL_LIB_ROOT}}"; 
+  export PERL_LOCAL_LIB_ROOT;
+  PERL_MB_OPT="--install_base \"/Users/kiran/Work/perl5\""; export PERL_MB_OPT;
+  PERL_MM_OPT="INSTALL_BASE=/Users/kiran/Work/perl5"; export PERL_MM_OPT;
+
   alias qgg="ssh kiran@172.16.233.130"
   alias frr="ssh kiran@172.16.233.131"
   alias vmqg="vmrun start   ~/Virtual\ Machines.localized/NewIP-Quagga.vmwarevm/NewIP-Quagga.vmx nogui"
-  export CLAB_WORKDIR=~/Github/clab
-
-PATH="/Users/kiran/perl5/bin${PATH:+:${PATH}}"; export PATH;
-PERL5LIB="/Users/kiran/perl5/lib/perl5${PERL5LIB:+:${PERL5LIB}}"; export PERL5LIB;PERL_LOCAL_LIB_ROOT="/Users/kiran/perl5${PERL_LOCAL_LIB_ROOT:+:${PERL_LOCAL_LIB_ROOT}}"; export PERL_LOCAL_LIB_ROOT;
-PERL_MB_OPT="--install_base \"/Users/kiran/perl5\""; export PERL_MB_OPT;
-PERL_MM_OPT="INSTALL_BASE=/Users/kiran/perl5"; export PERL_MM_OPT;
+fi
 source ${DOTF}/LS_COLORS/lscolors.sh
