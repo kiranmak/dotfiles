@@ -142,3 +142,24 @@ elif [[ "$OSTYPE" == "darwin"* ]]; then
   alias vmqg="vmrun start   ~/Virtual\ Machines.localized/NewIP-Quagga.vmwarevm/NewIP-Quagga.vmx nogui"
 fi
 source ${DOTF}/LS_COLORS/lscolors.sh
+
+function tex-pdf {
+    printf "Step 1/4 - pdflatex halt-no-error\n"
+    pdflatex -halt-on-error -interaction=nonstopmode $1.tex > $1.txt
+    grep '^!.*' --color=never $1.txt
+
+    printf "Step 2/4 - compile bibtex\n"
+    bibtex $1.aux > $1.txt
+    grep '^!.*' --color=never $1.txt
+
+    printf "Step 3/4 - pdflatex\n"
+    pdflatex -halt-on-error -interaction=nonstopmode $1.tex > $1.txt
+    grep '^!.*' --color=never $1.txt
+
+    printf "Step 4/4 - pdflatex\n"
+    pdflatex -halt-on-error -interaction=nonstopmode $1.tex > $1.txt
+    grep '^!.*' --color=never $1.txt
+
+    rm -f $1.txt $1.aux $1.bbl $1.blg $1.log $1.out $1.toc
+}
+export -f tex-pdf
