@@ -15,6 +15,9 @@ Plug 'vim-airline/vim-airline'
 Plug 'vim-airline/vim-airline-themes'
 Plug 'itchyny/lightline.vim'
 Plug 'haystackandroid/snow'
+Plug 'flazz/vim-colorschemes'
+Plug 'lervag/vimtex'
+
 call plug#end()
 
 " fzf (fuzzy file finder)
@@ -75,7 +78,9 @@ else
   set background=dark
   let g:lightline = { 'colorscheme': 'snow_dark' }
 endif
-colorscheme snow
+" colorscheme snow
+  colorscheme hemisu
+"colorscheme Atelier_SulphurpoolLight
 
 " Airline.
 let g:airline_theme='base16_darktooth'

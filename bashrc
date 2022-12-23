@@ -137,6 +137,10 @@ elif [[ "$OSTYPE" == "darwin"* ]]; then
   PERL_MB_OPT="--install_base \"/Users/kiran/Work/perl5\""; export PERL_MB_OPT;
   PERL_MM_OPT="INSTALL_BASE=/Users/kiran/Work/perl5"; export PERL_MM_OPT;
 
+  export PATH="/usr/local/opt/ruby/bin:$PATH"
+  export PATH="/usr/local/lib/ruby/gems/3.1.0/bin:$PATH"
+  eval "$(rbenv init -)"
+
   alias qgg="ssh kiran@172.16.233.130"
   alias frr="ssh kiran@172.16.233.131"
   alias vmqg="vmrun start   ~/Virtual\ Machines.localized/NewIP-Quagga.vmwarevm/NewIP-Quagga.vmx nogui"
@@ -163,3 +167,4 @@ function tex-pdf {
     rm -f $1.txt $1.aux $1.bbl $1.blg $1.log $1.out $1.toc
 }
 export -f tex-pdf
+export PATH="/usr/local/sbin:/Library/TeX/texbin:$PATH"
