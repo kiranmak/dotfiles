@@ -31,6 +31,7 @@ Plug 'tpope/vim-surround'           " Change, add or remove surrounding characte
 "Plug 'vim-airline/vim-airline'
 "Plug 'vim-airline/vim-airline-themes'
  Plug 'itchyny/lightline.vim'
+ Plug 'flazz/vim-colorschemes'
 
 
 " Languages/frameworks.

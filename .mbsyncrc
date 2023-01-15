@@ -1,12 +1,10 @@
 SyncState *
 
 # ACCOUNT INFORMATION
-IMAPAccount gmail.ietf
+IMAPAccount ietf
 Host imap.gmail.com
 User kiran.ietf@gmail.com
-#Port 993
-#Pass "<>"
-Pass "<>"
+Pass "nhxzitgdyfbbelab"
 SSLType IMAPS
 #SSLVersions TLSv1.3
 #AuthMechs LOGIN
@@ -15,52 +13,19 @@ CertificateFile /etc/ssl/certs/ca-certificates.crt
 
 # REMOTE STORAGE (USE THE IMAP ACCOUNT SPECIFIED ABOVE)
 IMAPStore gmail-remote
-Account gmail.ietf
+Account ietf
 
-# LOCAL STORAGE (CREATE DIRECTORIES with mkdir -p ~/Maildir/gmail)
-MaildirStore gmail-local
+MaildirStore ietf-local
+Subfolders Verbatim
+Flatten .
 Path  ~/Github/IETF/gmail.ietf
 Inbox ~/Github/IETF/gmail.ietf/INBOX
 
-Channel gmail-inbox
-Master :gmail-remote:
-Slave :gmail-local:
-Patterns "INBOX"
+Channel ietf
+Far :gmail-remote:
+Near :ietf-local:
+Patterns * ![Gmail]* 
 Create Both
-Expunge Both
 SyncState *
+Sync All
 
-Channel gmail-sent
-Master :gmail-remote:"[Gmail]/Sent Mail"
-Slave :gmail-local:"Sent Mail"
-Create Both
-Expunge Both
-SyncState *
-
-Channel gmail-all
-Master :gmail-remote:"[Gmail]/All Mail"
-Slave :gmail-local:"All Mail"
-Create Both
-Expunge Both
-SyncState *
-
-Channel gmail-starred
-Master :gmail-remote:"[Gmail]/Starred"
-Slave :gmail-local:"Starred"
-Create Both
-Expunge Both
-SyncState *
-
-Channel gmail-trash
-Master :gmail-remote:"[Gmail]/Trash"
-Slave :gmail-local:"Trash"
-Create Both
-Expunge Both
-SyncState *
-
-Group gmail.ietf
-Channel gmail-inbox
-#Channel gmail-sent
-#Channel gmail-trash
-#Channel gmail-all
-#Channel gmail-starred

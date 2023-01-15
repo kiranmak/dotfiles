@@ -2,9 +2,9 @@
 
 unmailboxes *
 set realname = "Kiran "
-set folder = ~/Work/Github/IETF/mboxes
+set folder = ~/Github/IETF/gmail.ietf/
 set spoolfile = "+INBOX"
 #mailboxes +INBOX +ipv6
 
-named-mailboxes "--IPv6" =ipv6.mbox
+named-mailboxes "--SNAC" =../SNAC
 

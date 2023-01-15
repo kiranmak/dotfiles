@@ -1,12 +1,12 @@
 # vim: filetype=muttrc
 
-source ~/.config/neomutt/settings
-source ~/.config/neomutt/colors
-source ~/.config/neomutt/mappings
+source ~/Github/dotfiles/neomutt/settings
+source ~/Github/dotfiles/neomutt/colors
+source ~/Github/dotfiles/neomutt/mappings
 
 # Accounts
 
-source ~/.config/neomutt/profile.gmail
-folder-hook $folder 'source ~/.config/neomutt/profile.gmail'
+source ~/Github/dotfiles/neomutt/profile.ietf
+folder-hook $folder 'source ~/Github/dotfiles/neomutt/profile.gmail'
 
 

@@ -5,11 +5,12 @@ case $- in
 esac
 
 # Path to your oh-my-bash installation.
-export OSH=/mnt/d/Github/dotfiles/.oh-my-bash
+export OSH=~/Github/dotfiles/.oh-my-bash
 
 # Set name of the theme to load. Optionally, if you set this to "random"
 # it'll load a random theme each time that oh-my-bash is loaded.
 OSH_THEME="binaryanomaly"
+OSH_THEME="nwinkler_random_colors"
 
 # Uncomment the following line to use case-sensitive completion.
 # CASE_SENSITIVE="true"
