@@ -24,7 +24,7 @@ Inbox ~/Github/IETF/gmail.ietf/INBOX
 Channel ietf
 Far :gmail-remote:
 Near :ietf-local:
-Patterns * ![Gmail]* 
+Patterns * ![Gmail]
 Create Both
 SyncState *
 Sync All

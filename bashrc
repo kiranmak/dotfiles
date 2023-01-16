@@ -117,19 +117,55 @@ source "$OSH"/oh-my-bash.sh
 # Example aliases
 # alias bashconfig="mate ~/.bashrc"
 # alias ohmybash="mate ~/.oh-my-bash"
-  alias DOTF="~/Github/dotfiles"
+  export DOTF=~/Github/dotfiles
   alias ietf="cd ~/Github/ietf/gmail.ietf"
   alias bashconfig="vi ~/.bashrc"
-  alias mybash="vi $OSH/../my_bashrc"
-  alias hub="cd ~/Work/Github/"
+  alias mybash="vi $OSH/../bashrc"
+  alias hub="cd ~/Github/"
+  alias ocn="cd ~/Github/IETF/ocn"
+  export CLAB_WORKDIR=~/Github/clab
+
+if [[ "$OSTYPE" == "linux-gnu"* ]]; then
+    # ubuntu stuff
+    export CLAB_WORKDIR=~/Github/clab
+
+elif [[ "$OSTYPE" == "darwin"* ]]; then
+  PATH="/Users/kiran/Work/perl5/bin${PATH:+:${PATH}}"; export PATH;
+  PERL5LIB="/Users/kiran/Work/perl5/lib/perl5${PERL5LIB:+:${PERL5LIB}}";
+  export PERL5LIB;
+  PERL_LOCAL_LIB_ROOT="/Users/kiran/Work/perl5${PERL_LOCAL_LIB_ROOT:+:${PERL_LOCAL_LIB_ROOT}}"; 
+  export PERL_LOCAL_LIB_ROOT;
+  PERL_MB_OPT="--install_base \"/Users/kiran/Work/perl5\""; export PERL_MB_OPT;
+  PERL_MM_OPT="INSTALL_BASE=/Users/kiran/Work/perl5"; export PERL_MM_OPT;
+
+  export PATH="/usr/local/opt/ruby/bin:$PATH"
+  export PATH="/usr/local/lib/ruby/gems/3.1.0/bin:$PATH"
+  eval "$(rbenv init -)"
+
   alias qgg="ssh kiran@172.16.233.130"
   alias frr="ssh kiran@172.16.233.131"
   alias vmqg="vmrun start   ~/Virtual\ Machines.localized/NewIP-Quagga.vmwarevm/NewIP-Quagga.vmx nogui"
-  export CLAB_WORKDIR=~/Github/clab
-  export BASE=~/Github/dotfiles
+fi
+source ${DOTF}/LS_COLORS/lscolors.sh
 
-PATH="/Users/kiran/perl5/bin${PATH:+:${PATH}}"; export PATH;
-PERL5LIB="/Users/kiran/perl5/lib/perl5${PERL5LIB:+:${PERL5LIB}}"; export PERL5LIB;PERL_LOCAL_LIB_ROOT="/Users/kiran/perl5${PERL_LOCAL_LIB_ROOT:+:${PERL_LOCAL_LIB_ROOT}}"; export PERL_LOCAL_LIB_ROOT;
-PERL_MB_OPT="--install_base \"/Users/kiran/perl5\""; export PERL_MB_OPT;
-PERL_MM_OPT="INSTALL_BASE=/Users/kiran/perl5"; export PERL_MM_OPT;
-source ${BASE}/LS_COLORS/lscolors.sh
+function tex-pdf {
+    printf "Step 1/4 - pdflatex halt-no-error\n"
+    pdflatex -halt-on-error -interaction=nonstopmode $1.tex > $1.txt
+    grep '^!.*' --color=never $1.txt
+
+    printf "Step 2/4 - compile bibtex\n"
+    bibtex $1.aux > $1.txt
+    grep '^!.*' --color=never $1.txt
+
+    printf "Step 3/4 - pdflatex\n"
+    pdflatex -halt-on-error -interaction=nonstopmode $1.tex > $1.txt
+    grep '^!.*' --color=never $1.txt
+
+    printf "Step 4/4 - pdflatex\n"
+    pdflatex -halt-on-error -interaction=nonstopmode $1.tex > $1.txt
+    grep '^!.*' --color=never $1.txt
+
+    rm -f $1.txt $1.aux $1.bbl $1.blg $1.log $1.out $1.toc
+}
+export -f tex-pdf
+export PATH="/usr/local/sbin:/Library/TeX/texbin:$PATH"

@@ -8,5 +8,8 @@ source ~/Github/dotfiles/neomutt/mappings
 
 source ~/Github/dotfiles/neomutt/profile.ietf
 folder-hook $folder 'source ~/Github/dotfiles/neomutt/profile.gmail'
+#source ~/.config/neomutt/profile.ietf
+#folder-hook $folder 'source ~/.config/neomutt/profile.ietf'
+#folder-hook $folder/* 'set index_format="%[!%y-%m-%d] [%Z] %-25.25F %s "'
 
 

@@ -2,8 +2,6 @@ call plug#begin('~/.vim/vim-plug-plugins')
 " Make sure you use single quotes.
 
 "Plug 'AndrewRadev/splitjoin.vim'    " Language-aware toggle between single-line and multi-line versions.
-"Plug 'barsoom/vim-turbux'           " Lets you run the current test in a tmux split via Vimux.
-"Plug 'preservim/vimux', { 'tag': '1.1.0' } " Lets you run commands in a tmux split.
 Plug 'bogado/file-line'             " Can open myfile.xy:123 to jump to that line.
 Plug 'henrik/CamelCaseMotion'       " Motions like ,w and ,b for camelCase and snake_case sub-words.
 "Plug 'henrik/git-grep-vim'          " Adds :GitGrep.
@@ -12,16 +10,6 @@ Plug 'henrik/CamelCaseMotion'       " Motions like ,w and ,b for camelCase and s
 Plug 'henrik/rename.vim'            " 'Rename newname.txt' and 'Rename! newdir/newname.txt'
 "Plug 'henrik/vim-ruby-runner'       " Execute Ruby into an output buffer.
 Plug 'henrik/vim-yaml-helper'       " YAML utilities like :YamlFullPath and :YAMLGoToKey.
-"Plug 'henrik/vim-qargs'             " https://thepugautomatic.com/2012/07/project-wide-search-and-replace-in-vim-with-qdo/
-"Plug 'junegunn/fzf'                 " Dependency of fzf.vim.
-"Plug 'junegunn/fzf.vim'             " File navigation.
-"Plug 'preservim/nerdtree'           " File tree drawer.
-"Plug 'tpope/vim-commentary'         " Toggle comments.
-"Plug 'tpope/vim-endwise'            " Add 'end' automatically to Ruby and Elixir blocks etc.
-"Plug 'tpope/vim-fugitive'           " Vim commands like :Gwrite and :Gblame.
-"Plug 'tpope/vim-projectionist'      " :A alternate file navigation.
-"Plug 'tpope/vim-rake'               " vim-projectionist support in non-Rails Ruby projects.
-"Plug 'tpope/vim-repeat'             " Lets you use '.' to repeat vim-surround commands.
 Plug 'tpope/vim-surround'           " Change, add or remove surrounding characters like quotes or brackets.
 "Plug 'vim-scripts/argtextobj.vim'   " Argument text objects, like daa to delete a function argument.
 "Plug 'ap/vim-css-color'             " Color name highlighter.
@@ -38,11 +26,14 @@ Plug 'tpope/vim-surround'           " Change, add or remove surrounding characte
 "Plug 'elixir-editors/vim-elixir'
 "Plug 'elmcast/elm-vim'
 "Plug 'kchmck/vim-coffee-script'
-"Plug 'keith/swift.vim'
-"Plug 'pangloss/vim-javascript'
-"Plug 'tpope/vim-rails'
 "Plug 'slim-template/vim-slim'
-"Plug 'vim-ruby/vim-ruby'
+
+Plug 'vim-airline/vim-airline'
+Plug 'vim-airline/vim-airline-themes'
+Plug 'itchyny/lightline.vim'
+Plug 'haystackandroid/snow'
+Plug 'flazz/vim-colorschemes'
+Plug 'lervag/vimtex'
 
 call plug#end()
 
@@ -79,77 +70,40 @@ exe "nnoremap <leader>a :GitGrep "
 let g:VimuxOrientation = "h"
 let g:VimuxUseNearestPane = 1
 
-" turbux
-"let g:no_turbux_mappings = 1
-"map M <Plug>SendTestToTmux
-"map m <Plug>SendFocusedTestToTmux
-
 " CamelCaseMotion
 " Make c,w not include the trailing underscore:
 " https://github.com/bkad/CamelCaseMotion/issues/10
 nmap c,w c,e
 nmap ci,w ci,e
 
-" vim-coffee-script
-"let g:coffee_compile_vert = 1
-
 " vim-markdown
 let g:markdown_fenced_languages = ['coffee', 'css', 'erb=eruby', 'javascript', 'js=javascript', 'json=javascript', 'ruby', 'sass', 'xml', 'html']
 
-" elm-vim
-"let g:elm_format_autosave = 1
+" bufexplorer ----------------------------------------------------------------
+let g:bufExplorerShowRelativePath=1
 
-" coc.nvim
-"source ~/.vim/config/plugins/coc.vim
+" taglist --------------------------------------------------------------------
+let Tlist_Use_Right_Window = 1 " place taglist window on the right
+let Tlist_Display_Prototype = 1 " show prototypes instead of tags
+" mapping to open taglist
+nmap <F7> :TlistToggle<CR>
 
-" airline
-" " Note: You must define the dictionary first before setting values.
-" Also, it's a good idea to check whether it exists as to avoid
-" accidentally overwriting its contents.
-"let g:airline#extensions#disable_rtp_load = 1
+if strftime('%H') >= 7 && strftime('%H') < 19
+  set background=light
+  let g:lightline = { 'colorscheme': 'snow_light' }
+else
+  set background=dark
+  let g:lightline = { 'colorscheme': 'snow_dark' }
+endif
+" colorscheme snow
+  colorscheme hemisu
+"colorscheme Atelier_SulphurpoolLight
 
-"if !exists('g:airline_symbols')
-"  let g:airline_symbols = {}
-"endif
-
-" powerline symbols
-"let g:airline_left_sep = ''
-"let g:airline_left_alt_sep = ''
-"let g:airline_right_sep = ''
-"let g:airline_right_alt_sep = ''
-"let g:airline_symbols.branch = ''
-"let g:airline_symbols.readonly = ''
-"let g:airline_symbols.linenr = '☰'
-"let g:airline_symbols.maxlinenr = ''
-"let g:airline_symbols.dirty='⚡'
-
-" If you only see boxes here it may be because your system doesn't have
-" the correct fonts. Try it in vim first and if that fails see the help
-" pages for vim-airline :help airline-troubleshooting
-"
-let g:lightline = {
-      \ 'colorscheme': 'wombat',
-      \ 'active': {
-      \   'right': [ [ 'lineinfo' ],
-      \              [ 'percent' ],
-      \              [ 'fileformat', 'fileencoding', 'filetype', 'charvaluehex' ] ]
-      \ },
-      \ 'component': {
-      \   'charvaluehex': '0x%B'
-      \ },
-      \ 'component_function': {
-      \   'filename': 'LightlineFilename',
-      \ },
-      \ }
-
-function! LightlineFilename()
-  return &filetype ==# 'vimfiler' ? vimfiler#get_status_string() :
-        \ &filetype ==# 'unite' ? unite#get_status_string() :
-        \ &filetype ==# 'vimshell' ? vimshell#get_status_string() :
-        \ expand('%:t') !=# '' ? expand('%:t') : '[No Name]'
-endfunction
-
-let g:unite_force_overwrite_statusline = 0
-let g:vimfiler_force_overwrite_statusline = 0
-let g:vimshell_force_overwrite_statusline = 0
+" Airline.
+let g:airline_theme='base16_darktooth'
+let g:airline_powerline_fonts = 1
+let g:airline#extensions#tabline#enabled = 1
+let g:airline#extensions#branch#enabled = 1
+let g:airline#extensions#whitespace#enabled = 1
+let g:airline#extensions#hunks#non_zero_only = 1
 
