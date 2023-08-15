@@ -11,23 +11,6 @@ Plug 'henrik/rename.vim'            " 'Rename newname.txt' and 'Rename! newdir/n
 "Plug 'henrik/vim-ruby-runner'       " Execute Ruby into an output buffer.
 Plug 'henrik/vim-yaml-helper'       " YAML utilities like :YamlFullPath and :YAMLGoToKey.
 Plug 'tpope/vim-surround'           " Change, add or remove surrounding characters like quotes or brackets.
-"Plug 'vim-scripts/argtextobj.vim'   " Argument text objects, like daa to delete a function argument.
-"Plug 'ap/vim-css-color'             " Color name highlighter.
-"Plug 'neoclide/coc.nvim', {'branch': 'release'}  " Supports VSCode features, language servers etc.
-
-" status line
-"Plug 'vim-airline/vim-airline'
-"Plug 'vim-airline/vim-airline-themes'
- Plug 'itchyny/lightline.vim'
- Plug 'flazz/vim-colorschemes'
-
-
-" Languages/frameworks.
-"Plug 'elixir-editors/vim-elixir'
-"Plug 'elmcast/elm-vim'
-"Plug 'kchmck/vim-coffee-script'
-"Plug 'slim-template/vim-slim'
-
 Plug 'vim-airline/vim-airline'
 Plug 'vim-airline/vim-airline-themes'
 Plug 'itchyny/lightline.vim'
@@ -106,4 +89,25 @@ let g:airline#extensions#tabline#enabled = 1
 let g:airline#extensions#branch#enabled = 1
 let g:airline#extensions#whitespace#enabled = 1
 let g:airline#extensions#hunks#non_zero_only = 1
+
+" General colors
+" improving performance by not needing to set these colors on empty cells.
+" vim hardcodes background color erase even if the terminfo file does
+" not contain bce (not to mention that libvte based terminals
+" incorrectly contain bce in their terminfo files). This causes
+" incorrect background rendering when using a color theme with a
+" background color.
+let &t_ut=''
+hi Normal guifg=NONE guibg=NONE ctermfg=NONE ctermbg=NONE
+let &t_ti = &t_ti . "\033]10;#f6f3e8\007\033]11;#242424\007"
+let &t_te = &t_te . "\033]110\007\033]111\007"
+
+" use an orange cursor in insert mode
+let &t_SI = "\<Esc>]12;orange\x7"
+" use a red cursor otherwise
+let &t_EI = "\<Esc>]12;red\x7"
+silent !echo -ne "\033]12;red\007"
+" reset cursor when vim exits
+autocmd VimLeave * silent !echo -ne "\033]112\007"
+" use \003]12;gray\007 for gnome-terminal and rxvt up to version 9.21
 

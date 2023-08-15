@@ -13,6 +13,9 @@ syn match kmtComment 'kmak>.*$'
 syn match kmtKeyPt   '@key>.*$'
 syn match kmtKeyPt   '@KP>.*$'
 syn match kmtKeyPt   '@key:.*$'
+syn match kmQuest   '@ques:.*$'
+syn match kmQuest   '@Q:.*$'
+syn match kmQuest   '??:.*$'
 
 syn match kmtHeading '^\d\..*$'
 syn match kmtHeading '^\d\.\d\..*$'
@@ -47,16 +50,25 @@ syn keyword kmtDirective Advantage
 syn keyword kmtDirective Value
 syn keyword kmtDirective Competitive Install
 
+syntax region O_Region start=/+--$/ end=/--+$/
+syntax region I_Region start=/+--/ end=/--+/
+syntax region R_Region start=/@km===/ end=/@km===/
+"
+" hi R_Region ctermfg=5 guifg='Magenta'
+hi R_Region cterm=bold ctermfg=red guifg=lightred
+hi I_Region ctermfg=10 guifg=blue
+hi O_Region ctermfg=10 guifg=blue
 
 " highlight
 highlight Identifier ctermfg=99AA00
-hi      kmtComment            ctermfg=red
+hi      kmtComment            ctermfg=124
 hi link kmtDirectiveBlock     Keyword
 hi link kmtDirectiveImportant Type
 hi link kmtDirectiveControl   Keyword
 hi      kmtDirective          ctermbg=LightYellow ctermfg=16
 hi      kmtSection           cterm=bold ctermfg=40
 hi      kmtHeading           ctermbg=LightGrey cterm=bold ctermfg=52
-hi      kmtKeyPt             ctermfg=25
+hi      kmtKeyPt             ctermfg=26
+hi      kmQuest             ctermbg=LightCyan ctermfg=34
 
 let b:current_syntax = "kmtext"

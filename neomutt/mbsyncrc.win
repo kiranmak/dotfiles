@@ -1,0 +1,34 @@
+SyncState *
+
+# ACCOUNT INFORMATION
+IMAPAccount gmail.ietf
+Host imap.gmail.com
+User kiran.ietf@gmail.com
+#Port 993
+#Pass "nhxzitgdyfbbelab"
+Pass "dssecgzzspvtcydu"
+SSLType IMAPS
+#SSLVersions TLSv1.3
+#AuthMechs LOGIN
+#CertificateFile ~/.config/neomutt/gmail.crt
+CertificateFile /etc/ssl/certs/ca-certificates.crt
+
+# REMOTE STORAGE (USE THE IMAP ACCOUNT SPECIFIED ABOVE)
+IMAPStore gmail-remote
+Account gmail.ietf
+
+# LOCAL STORAGE (CREATE DIRECTORIES with mkdir -p ~/Maildir/gmail)
+MaildirStore gmail-local
+Path  ~/Github/IETF/gmail.ietf
+Inbox ~/Github/IETF/gmail.ietf/INBOX
+
+Channel gmail-inbox
+Master :gmail-remote:
+Slave :gmail-local:
+Patterns "INBOX"
+Create Both
+Expunge Both
+SyncState *
+
+Group gmail.ietf
+Channel gmail-inbox

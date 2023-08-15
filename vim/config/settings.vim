@@ -61,6 +61,9 @@ au WinEnter,BufWinEnter,CursorHold * silent! checktime
 "au BufRead,BufNewFile *.njk setfiletype html
 
 au BufNewFile,BufRead *.km set filetype=kmtext
+au BufNewFile,BufRead *.notes set filetype=kmtext
+au BufNewFile,BufRead *.ietf set filetype=kmtext
+au BufNewFile,BufRead *.txt set filetype=kmtext
 
 " set exrc   " Enable per-directory .vimrc files.
 " set secure " Disable unsafe commands in per-directory .vimrc files.
@@ -90,6 +93,17 @@ filetype plugin indent on
 " info).
 syntax enable
 
+if &term =~ "xterm\\|rxvt"
+  " use an orange cursor in insert mode
+  let &t_SI = "\<Esc>]12;orange\x7"
+  " use a red cursor otherwise
+  let &t_EI = "\<Esc>]12;red\x7"
+  silent !echo -ne "\033]12;red\007"
+  " reset cursor when vim exits
+  autocmd VimLeave * silent !echo -ne "\033]112\007"
+  " use \003]12;gray\007 for gnome-terminal and rxvt up to version 9.21
+endif
+
 " Viewer options: One may configure the viewer either by specifying a built-in
 " viewer method:
 let g:tex_flavor='latex' " Default tex file format
@@ -114,3 +128,8 @@ let g:vimtex_compiler_method = 'latexmk'
 " Most VimTeX mappings rely on localleader and this can be changed with the
 " following line. The default is usually fine and is the symbol "\".
 let maplocalleader = ","
+
+" for cursor color
+let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
+let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
+set termguicolors

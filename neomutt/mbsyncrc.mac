@@ -1,0 +1,30 @@
+# config file
+IMAPAccount ietf
+Host imap.gmail.com
+User kiran.ietf@gmail.com
+Pass "nhxzitgdyfbbelab"
+# AuthMechs LOGIN
+AuthMechs PLAIN
+SSLType IMAPS
+SSLVersions TLSv1.3
+CertificateFile ~/Github/dotfiles/mac.certificates.pem
+
+IMAPStore ietf-remote
+Account ietf
+
+MaildirStore ietf-local
+SubFolders Verbatim
+Path  ~/Github/IETF/gmail.ietf
+Inbox ~/Github/IETF/gmail.ietf/INBOX
+
+Channel ietf
+Far :ietf-remote:
+Near :ietf-local:
+# exclude everything except inbox
+Patterns "INBOX"
+# automatically create missing folders
+Create Near
+# save sync state
+SyncState *
+Expunge Both
+
