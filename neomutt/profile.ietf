@@ -1,10 +1,9 @@
 # vim: filetype=muttrc
 
 unmailboxes *
-set realname = "Kiran "
-set folder = ~/Github/IETF/gmail.ietf/
+set realname = "Kiran"
+set folder = ~/Github/IETF/gmail.ietf
 set spoolfile = "+INBOX"
 #mailboxes +INBOX +ipv6
-
-named-mailboxes "--SNAC" =../SNAC
+#named-mailboxes "--IPv6" =ipv6.mbox
 

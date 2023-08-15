@@ -7,8 +7,8 @@ set my_name = "Kiran Mak"
 set imap_check_subscribed
 
 # Set preffered view modes
-auto_view text/html text/calendar application/ics # view html automatically
-alternative_order text/html text/plain text/enriched text/*
+auto_view text/html
+alternative_order text/enriched text/plain text/html text
 
 
 # main options
@@ -38,7 +38,7 @@ set beep_new             # bell on new mails
 set pipe_decode          # strip headers and eval mimes when piping
 set thorough_search      # strip headers and eval mimes before searching
 set timeout = 0
-
+set index_format="%4C %Z %{%b %d} %-15.15L (%?l?%4l&%4c?) %?M?\<%M\\> (%e/%E)?%s"
 # status bar, date format, finding stuff etc.
 set status_chars = " *%A"
 set status_format = "[ Folder: %f ] [%r%m messages%?n? (%n new)?%?d? (%d to delete)?%?t? (%t tagged)? ]%>─%?p?( %p postponed )?"
@@ -66,7 +66,7 @@ set header_cache = "~/.cache/mutt"
 set message_cachedir = "~/.cache/mutt"
 
 # sidebar patch config
-set sidebar_visible
+#set sidebar_visible
 set sidebar_short_path
 set sidebar_folder_indent
 set sidebar_width = 25
