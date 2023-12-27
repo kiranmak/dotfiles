@@ -1,0 +1,83 @@
+#!/bin/bash
+
+# alias that searches our process for an argument. e.g. psg bash
+alias psg="ps aux | grep -v grep | grep -i -e VSZ -e"
+# recursive search
+alias gr='grep -Rnif /dev/stdin . <<<'
+# Colorize the ls output ##
+alias ls='ls --color=auto'
+## Use a long listing format ##
+alias ll='ls -la'
+## Show hidden files ##
+alias l.='ls -d .* --color=auto'
+## get rid of command not found ##
+alias cd..='cd ..'
+
+## a quick way to get out of current directory ##
+alias ..='cd ..'
+alias ...='cd ../../../'
+alias ....='cd ../../../../'
+alias .....='cd ../../../../'
+alias .4='cd ../../../../'
+alias .5='cd ../../../../..'
+# install  colordiff package :)
+alias diff='colordiff'
+
+#7: Make mount command output pretty and human readable format
+
+alias mount='mount |column -t'
+
+#8: Command short cuts to save time
+
+# handy short cuts #
+alias h='history'
+alias j='jobs -l'
+
+#9: Create a new set of commands
+
+alias path='echo -e ${PATH//:/\\n}'
+alias src='source ${HOME}/.bashrc'
+alias now='date +"%T"'
+alias nowtime=now
+alias nowdate='date +"%d-%m-%Y"'
+alias ports='netstat -tulanp'
+## shortcut  for iptables and pass it via sudo#
+alias ipt='sudo /sbin/iptables'
+
+alias python='/usr/bin/python3'
+# display all rules #
+alias iptlist='sudo /sbin/iptables -L -n -v --line-numbers'
+alias iptlistin='sudo /sbin/iptables -L INPUT -n -v --line-numbers'
+alias iptlistout='sudo /sbin/iptables -L OUTPUT -n -v --line-numbers'
+alias iptlistfw='sudo /sbin/iptables -L FORWARD -n -v --line-numbers'
+alias firewall=iptlist
+## pass options to free ##
+alias meminfo='free -m -l -t'
+
+## get top process eating memory
+alias psmem='ps auxf | sort -nr -k 4'
+alias psmem10='ps auxf | sort -nr -k 4 | head -10'
+
+## get top process eating cpu ##
+alias pscpu='ps auxf | sort -nr -k 3'
+alias pscpu10='ps auxf | sort -nr -k 3 | head -10'
+
+## Get server cpu info ##
+alias cpuinfo='lscpu'
+
+## older system use /proc/cpuinfo ##
+##alias cpuinfo='less /proc/cpuinfo' ##
+
+## get GPU ram on desktop / laptop##
+alias gpumeminfo='grep -i --color memory /var/log/Xorg.0.log'
+alias count='find . -type f | wc -l'
+alias ve='python3 -m venv ./venv'
+alias sp='sudo python3'
+alias va='source ./venv/bin/activate'
+
+alias ietf="cd ~/Github/ietf/gmail.ietf"
+alias bashconfig="vi ~/.bashrc"
+alias hub="cd ~/Github/"
+alias ocn="cd ~/Github/IETF/ocn"
+alias ts='/home/kiran/Github/wshark-bin/tshark'
+
