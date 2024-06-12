@@ -79,5 +79,5 @@ alias ietf="cd ~/Github/ietf/gmail.ietf"
 alias bashconfig="vi ~/.bashrc"
 alias hub="cd ~/Github/"
 alias ocn="cd ~/Github/IETF/ocn"
-alias ts='/home/kiran/Github/wshark-bin/tshark'
-
+alias ts='/home/kiran/Github/wshark-bin/run/tshark'
+eg() { cd "/home/kiran/Github/"$@"/New-IP/examples"; }

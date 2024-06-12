@@ -9,6 +9,7 @@ export DOTF=~/Github/dotfiles
 source ${DOTF}/LS_COLORS/lscolors.sh
 export PATH="~/miniconda3/condabin/:/usr/local/sbin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/venv/venv/bin:$PATH"
 export PATH="$HOME/Github/wshark-bin/run:$PATH"
 
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then
@@ -30,6 +31,8 @@ elif [[ "$OSTYPE" == "darwin"* ]]; then
   eval "$(rbenv init -)"
   export PATH="/Library/TeX/texbin:$PATH"
 fi
+
+export OMP_NUM_THREADS=16
 
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then
   # tabtab source for serverless package

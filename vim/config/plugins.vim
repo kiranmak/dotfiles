@@ -5,20 +5,20 @@ call plug#begin('~/.vim/vim-plug-plugins')
 Plug 'bogado/file-line'             " Can open myfile.xy:123 to jump to that line.
 Plug 'godlygeek/tabular'
 Plug 'preservim/vim-markdown'
+Plug 'preservim/nerdtree'
 Plug 'henrik/CamelCaseMotion'       " Motions like ,w and ,b for camelCase and snake_case sub-words.
 "Plug 'henrik/git-grep-vim'          " Adds :GitGrep.
 "Plug 'henrik/vim-open-url'          " Open URLs.
 "Plug 'henrik/vim-reveal-in-finder'  " Adds :Reveal to reveal the current file in macOS Finder.
 Plug 'henrik/rename.vim'            " 'Rename newname.txt' and 'Rename! newdir/newname.txt'
-"Plug 'henrik/vim-ruby-runner'       " Execute Ruby into an output buffer.
-Plug 'henrik/vim-yaml-helper'       " YAML utilities like :YamlFullPath and :YAMLGoToKey.
 Plug 'tpope/vim-surround'           " Change, add or remove surrounding characters like quotes or brackets.
 Plug 'vim-airline/vim-airline'
 Plug 'vim-airline/vim-airline-themes'
 Plug 'itchyny/lightline.vim'
 Plug 'haystackandroid/snow'
 Plug 'flazz/vim-colorschemes'
-Plug 'lervag/vimtex'
+"Plug 'lervag/vimtex'
+Plug 'vim-autoformat/vim-autoformat'
 
 call plug#end()
 
@@ -73,16 +73,16 @@ let Tlist_Display_Prototype = 1 " show prototypes instead of tags
 " mapping to open taglist
 nmap <F7> :TlistToggle<CR>
 
-if strftime('%H') >= 7 && strftime('%H') < 19
+"if strftime('%H') >= 7 && strftime('%H') < 19
   set background=light
   let g:lightline = { 'colorscheme': 'snow_light' }
-else
-  set background=dark
-  let g:lightline = { 'colorscheme': 'snow_dark' }
-endif
+"else
+"  set background=dark
+"  let g:lightline = { 'colorscheme': 'snow_dark' }
+"endif
 " colorscheme snow
-  colorscheme hemisu
-"colorscheme Atelier_SulphurpoolLight
+"  colorscheme hemisu
+colorscheme Atelier_SulphurpoolLight
 
 " Airline.
 let g:airline_theme='base16_darktooth'
@@ -142,4 +142,4 @@ let g:vim_markdown_frontmatter = 1
 
 " Format strike-through text (wrapped in `~~`).
 let g:vim_markdown_strikethrough = 1
-
+set tags=~/mytags
