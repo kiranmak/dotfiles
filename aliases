@@ -67,6 +67,7 @@ alias cpuinfo='lscpu'
 
 ## older system use /proc/cpuinfo ##
 ##alias cpuinfo='less /proc/cpuinfo' ##
+ff() { /usr/bin/find . -type f -name "*$1*"; }
 
 ## get GPU ram on desktop / laptop##
 alias gpumeminfo='grep -i --color memory /var/log/Xorg.0.log'

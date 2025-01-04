@@ -17,9 +17,10 @@ set wildmode=longest,list             " Autocompleting files: prompt, don't auto
 set wrap                              " Soft wrap.
 
 " Indentation.
+set tabstop=4
 set expandtab                         " Replace tabs with spaces.
 set shiftwidth=4                      " Spaces used for autoindent and commands like >>.
-set softtabstop=4                     " Spaces inserted by <Tab>.
+"set softtabstop=4                     " Spaces inserted by <Tab>.
 
 " Searching.
 set gdefault                          " Global search by default (/g turns it off).
@@ -86,8 +87,8 @@ filetype plugin on      " load file-specific plugins
 filetype indent on      " load file-specific indentation
 " This is necessary for VimTeX to load properly. The "indent" is optional.
 " Note that most plugin managers will do this automatically.
-filetype plugin indent on
-
+"filetype plugin indent on
+"filetype plugin on
 " This enables Vim's and neovim's syntax-related features. Without this, some
 " VimTeX features will not work (see ":help vimtex-requirements" for more
 " info).

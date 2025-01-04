@@ -47,6 +47,7 @@ if [[ "$OSTYPE" == "linux-gnu"* ]]; then
 
 fi
 
+export LS_COLORS="$(vivid generate ayu)"
 source ${DOTF}/aliases
 eval "$(starship init bash)"
 

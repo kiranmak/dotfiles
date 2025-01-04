@@ -19,6 +19,10 @@ Plug 'haystackandroid/snow'
 Plug 'flazz/vim-colorschemes'
 "Plug 'lervag/vimtex'
 Plug 'vim-autoformat/vim-autoformat'
+Plug 'nvim-lua/plenary.nvim'
+Plug 'nvim-telescope/telescope.nvim', { 'tag': '0.1.8' }
+"Plug 'yegappan/taglist'
+Plug 'preservim/tagbar'
 
 call plug#end()
 
@@ -143,3 +147,4 @@ let g:vim_markdown_frontmatter = 1
 " Format strike-through text (wrapped in `~~`).
 let g:vim_markdown_strikethrough = 1
 set tags=~/mytags
+

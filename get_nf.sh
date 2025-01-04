@@ -19,6 +19,12 @@ declare -a fonts=(
     SpaceMono
     Ubuntu
     UbuntuMono
+    DaddyTimeMono
+    DejaVuSansMono
+    DroidSansMono
+    CommitMono
+    Cousine
+    D2Coding
 )
 
 version='2.1.0'
