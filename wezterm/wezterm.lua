@@ -22,7 +22,8 @@ config.inactive_pane_hsb = {
 	brightness = 0.8,
 }
 
-config.window_decorations = "RESIZE|TITLE"
+config.use_resize_increments = true
+config.window_decorations = "RESIZE"
 config.command_palette_font_size = 12
 config.command_palette_rows = 7
 config.enable_scroll_bar = true
@@ -159,6 +160,25 @@ wezterm.on('update-right-status', function(window, pane)
   window:set_right_status(wezterm.format(elements))
 end)
 
+-- below event is supposed to fix resizing. IDK. to test
+wezterm.on('window-resized', function(window, pane)
+  local overrides = window:get_config_overrides() or {}
+  local dims = window:get_dimensions()
+  
+  if dims.is_full_screen then
+    -- Adjust padding for fullscreen mode
+    overrides.window_padding = {left = 0, right = 0, top = 0, bottom = 0}
+  else
+    -- Reset padding for windowed mode
+    overrides.window_padding = nil
+  end
+  
+  window:set_config_overrides(overrides)
+end)
+
+
+
+-- below event  helps toggle them from dark/light by ctrl-shigt-m. see keymap
 local light_scheme = 'Ayu Light (Gogh)'
 local dark_scheme = 'Ayu Dark (Gogh)'
 wezterm.on('toggle-color-scheme', function(window, pane)
@@ -192,6 +212,10 @@ config.keys = {
       action = wezterm.action({ EmitEvent = 'toggle-color-scheme' }),
   },
   -- other settings...
+  { key = 'H', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Left', 5 } },
+  { key = 'J', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Down', 5 } },
+  { key = 'K', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Up', 5 } },
+  { key = 'L', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Right', 5 } },
 }
 
 return config
