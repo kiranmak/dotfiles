@@ -13,6 +13,7 @@ if wezterm.config_builder then
   config:set_strict_mode(true)
 end
 
+config.enable_wayland = false
 
 -- Color Scheme
 config.color_scheme = 'Mar (Gogh)'
@@ -42,16 +43,16 @@ config.window_frame = {
   border_right_width = '0.15cell',
   border_bottom_height = '0.05cell',
   border_top_height = '0.05cell',
-  border_left_color = '#57bf84',
-  border_right_color = '#57bf84',
+  border_left_color   = '#57bf84',
+  border_right_color  = '#57bf84',
   border_bottom_color = '#57bf84',
-  border_top_color = '#57bf84',
+  border_top_color    = '#57bf84',
   inactive_titlebar_bg = '#baa898',
-  active_titlebar_bg = '#5083a5',
+  active_titlebar_bg   = '#B5838D',
   inactive_titlebar_fg = '#cccccc',
-  active_titlebar_fg = '#C52233',
+  active_titlebar_fg   = '#6D6875',
   inactive_titlebar_border_bottom = '#2b2042',
-  active_titlebar_border_bottom = '#2b2042',
+  active_titlebar_border_bottom = '#FFA5AB',
   button_fg = '#57bf84',
   button_bg = '#2b2042',
   button_hover_fg = '#ffffff',
@@ -60,7 +61,7 @@ config.window_frame = {
 
 config.scrollback_lines = 100000
 config.use_dead_keys = false
-config.tab_max_width = 25
+config.tab_max_width = 35
 config.tab_bar_at_bottom = false
 config.adjust_window_size_when_changing_font_size = false
 config.show_tab_index_in_tab_bar = true
@@ -101,8 +102,104 @@ local SOLID_LEFT_ARROW = wezterm.nerdfonts.pl_right_soft_divider
 -- The filled in variant of the > symbol
 local SOLID_RIGHT_ARROW = wezterm.nerdfonts.pl_left_soft_divider
 local tab_colors = {
-  "#c5b895", "#a8ad87", "#878323", "#BFAE85", "#b47062", "#a86569"
+  "#a53860", "#0496ff", "#ffbc42", "#d81159", "#8f2d56"
 }
+local process_icons = {
+    ["bash"] = wezterm.nerdfonts.cod_terminal_bash,
+    ["btm"] = wezterm.nerdfonts.mdi_chart_donut_variant,
+    ["cargo"] = wezterm.nerdfonts.dev_rust,
+    ["curl"] = wezterm.nerdfonts.mdi_flattr,
+    ["docker"] = wezterm.nerdfonts.linux_docker,
+    ["docker-compose"] = wezterm.nerdfonts.linux_docker,
+    ["gh"] = wezterm.nerdfonts.dev_github_badge,
+    ["git"] = wezterm.nerdfonts.fa_git,
+    ["go"] = wezterm.nerdfonts.seti_go,
+    ["htop"] = wezterm.nerdfonts.mdi_chart_donut_variant,
+    ["kubectl"] = wezterm.nerdfonts.linux_docker,
+    ["kuberlr"] = wezterm.nerdfonts.linux_docker,
+    ["lazydocker"] = wezterm.nerdfonts.linux_docker,
+    ["lazygit"] = wezterm.nerdfonts.oct_git_compare,
+    ["lua"] = wezterm.nerdfonts.seti_lua,
+    ["make"] = wezterm.nerdfonts.seti_makefile,
+    ["node"] = wezterm.nerdfonts.mdi_hexagon,
+    ["nvim"] = wezterm.nerdfonts.custom_vim,
+    ["psql"] = "󱤢",
+    ["ruby"] = wezterm.nerdfonts.cod_ruby,
+    ["stern"] = wezterm.nerdfonts.linux_docker,
+    ["sudo"] = wezterm.nerdfonts.fa_hashtag,
+    ["usql"] = "󱤢",
+    ["vim"] = wezterm.nerdfonts.dev_vim,
+    ["wget"] = wezterm.nerdfonts.mdi_arrow_down_box,
+    ["zsh"] = wezterm.nerdfonts.dev_terminal,
+}
+
+-- Return the Tab's current working directory
+local function get_cwd(tab)
+    return tab.active_pane.current_working_dir.file_path or ""
+end
+
+-- Remove all path components and return only the last value
+local function remove_abs_path(path)
+    return path:gsub("(.*[/\\])(.*)", "%2")
+end
+
+-- Return the pretty path of the tab's current working directory
+function getTail(path)
+    return string.sub(path, -15)
+end
+
+function getLastTwoParts(str)
+    local parts = {}
+    for part in str:gmatch("[^/]+") do
+        table.insert(parts, part)
+    end
+    return table.concat(parts, "/", #parts - 1)
+end
+
+
+local function basename(path)
+  return string.match(path, "([^/\\]+)$")
+end
+
+local function get_display_cwd(tab)
+    local current_dir = get_cwd(tab)
+    return getLastTwoParts(current_dir)
+end
+
+-- Return the concise name or icon of the running process for display
+local function get_process(tab)
+    if not tab.active_pane or tab.active_pane.foreground_process_name == "" then return "[?]" end
+
+    local process_name = remove_abs_path(tab.active_pane.foreground_process_name)
+    if process_name:find("kubectl") then process_name = "kubectl" end
+
+    return process_icons[process_name] or string.format("[%s]", process_name)
+end
+
+--[[
+---@diagnostic disable-next-line: unused-local
+wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_width)
+    local title = get_tab_title(tab)
+    local color = string_to_color(get_cwd(tab))
+
+    if tab.is_active then
+        return {
+            { Attribute = { Intensity = "Bold" } },
+            { Background = { Color = color } },
+            { Foreground = { Color = select_contrasting_fg_color(color) } },
+            { Text = title },
+        }
+    end
+    if has_unseen_output(tab) then
+        return {
+            { Foreground = { Color = "#EBD168" } },
+            { Text = title },
+        }
+    end
+    return title
+end)
+--- end
+--]]
 
 wezterm.on("format-tab-title",
     function(tab, tabs, panes, config, hover, max_width)
@@ -111,16 +208,18 @@ wezterm.on("format-tab-title",
       local foreground = "#FCE8C3"
 
       if tab.is_active then
-          background =  "#FFFFFF"
-          foreground = "#0C08C3"
+          background =  "#FFE6A8"
+          foreground = "#006000"
       end
       local pos = tab.tab_index + 1
-      local title = string.format('%s.  %s %s', SOLID_RIGHT_ARROW, pos, tab.active_pane.title)
+      local pane  = tab.active_pane
+      local cwd     = get_display_cwd(tab)
+      local process = get_process(tab)
+      local title = string.format('%s. %s %s', pos, process, cwd)
       return {
         {Background={Color=background}},
         {Foreground={Color=foreground}},
         {Text= title .. " "},
-        --{Text=tab.active_pane.title},
       }
 end)
 
@@ -128,7 +227,7 @@ wezterm.on('update-right-status', function(window, pane)
   local cells = {}
   
   -- Add hostname
-  table.insert(cells, wezterm.hostname())
+  --table.insert(cells, wezterm.hostname())
   
   -- Add current working directory
   local cwd = pane:get_current_working_dir()
@@ -147,12 +246,12 @@ wezterm.on('update-right-status', function(window, pane)
   -- Format cells with colors and separators
   local elements = {}
   for i, cell in ipairs(cells) do
-    table.insert(elements, {Background={Color='#41668e'}})
-    table.insert(elements, {Foreground={Color='#ffffff'}})
+    table.insert(elements, {Background={Color='#B574AB'}})
+    table.insert(elements, {Foreground={Color='#FFD60A'}})
     table.insert(elements, {Text=' ' .. cell .. ' ' })
 
     if i < #cells then
-      table.insert(elements, {Foreground={Color='#AfAfAf'}})
+      table.insert(elements, {Foreground={Color='#FFDfAf'}})
       table.insert(elements, {Text=SOLID_RIGHT_ARROW})
     end
   end
@@ -216,6 +315,19 @@ config.keys = {
   { key = 'J', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Down', 5 } },
   { key = 'K', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Up', 5 } },
   { key = 'L', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Right', 5 } },
+  { key = 'E', mods = 'CTRL|SHIFT', action = act.PromptInputLine {
+      description = 'Enter new name for tab',
+      initial_value = 'WezTerm',
+      action = wezterm.action_callback(function(window, pane, line)
+        -- line will be `nil` if they hit escape without entering anything
+        -- An empty string if they just hit enter
+        -- Or the actual line of text they wrote
+        if line then
+          window:active_tab():set_title(line)
+        end
+      end),
+    },
+  },
 }
 
 return config

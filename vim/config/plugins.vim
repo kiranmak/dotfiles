@@ -23,6 +23,7 @@ Plug 'nvim-lua/plenary.nvim'
 Plug 'nvim-telescope/telescope.nvim', { 'tag': '0.1.8' }
 "Plug 'yegappan/taglist'
 Plug 'preservim/tagbar'
+Plug '907th/vim-auto-save'
 
 call plug#end()
 
@@ -147,4 +148,7 @@ let g:vim_markdown_frontmatter = 1
 " Format strike-through text (wrapped in `~~`).
 let g:vim_markdown_strikethrough = 1
 set tags=~/mytags
+
+" .vimrc
+let g:auto_save = 1  " enable AutoSave on Vim startup
 

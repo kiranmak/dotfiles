@@ -7,7 +7,7 @@ esac
 # exports bashconfig="mate ~/.bashrc"
 export DOTF=~/Github/dotfiles
 source ${DOTF}/LS_COLORS/lscolors.sh
-export PATH="~/miniconda3/condabin/:/usr/local/sbin:$PATH"
+#export PATH="~/miniconda3/condabin/:/usr/local/sbin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/venv/venv/bin:$PATH"
 export PATH="$HOME/Github/wshark-bin/run:$PATH"
@@ -48,6 +48,12 @@ if [[ "$OSTYPE" == "linux-gnu"* ]]; then
 fi
 
 export LS_COLORS="$(vivid generate ayu)"
+# append history
+shopt -s histappend
+export HISTSIZE=4096
+export XDG_RUNTIME_DIR=/run/user/$(id -u)
+export RUNLEVEL=3
+
 source ${DOTF}/aliases
 eval "$(starship init bash)"
 

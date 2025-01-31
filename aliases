@@ -45,6 +45,7 @@ alias ports='netstat -tulanp'
 alias ipt='sudo /sbin/iptables'
 
 alias python='/usr/bin/python3'
+alias py='/usr/bin/python3'
 # display all rules #
 alias iptlist='sudo /sbin/iptables -L -n -v --line-numbers'
 alias iptlistin='sudo /sbin/iptables -L INPUT -n -v --line-numbers'
@@ -69,6 +70,8 @@ alias cpuinfo='lscpu'
 ##alias cpuinfo='less /proc/cpuinfo' ##
 ff() { /usr/bin/find . -type f -name "*$1*"; }
 
+alias paga='ps -u "$USER" f --header -o pid,ppid,start_time,%cpu,rssize=Resident,vsize=Virtual,cmd'
+
 ## get GPU ram on desktop / laptop##
 alias gpumeminfo='grep -i --color memory /var/log/Xorg.0.log'
 alias count='find . -type f | wc -l'
@@ -80,5 +83,8 @@ alias ietf="cd ~/Github/ietf/gmail.ietf"
 alias bashconfig="vi ~/.bashrc"
 alias hub="cd ~/Github/"
 alias ocn="cd ~/Github/IETF/ocn"
+alias fn="cd ~/Github/FRR/nest-topologies"
 alias ts='/home/kiran/Github/wshark-bin/run/tshark'
+alias g='cd /home/kiran/Github/'
 eg() { cd "/home/kiran/Github/"$@"/New-IP/examples"; }
+#export sess='loginctl show-session $(loginctl | grep $(whoami) | awk '{print $1}') -p Type'
