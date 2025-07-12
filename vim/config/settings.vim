@@ -37,10 +37,6 @@ set shortmess-=S                      " Show result counts like '[1/4]'. Vim 8.1
 " More persistent command history.
 set history=1000
 
-" Hide away backup and swap files.
-" set backupdir=~/.vim/backup
-" set directory=~/.vim/backup
-
 " Reload file without prompting if it has changed on disk.
 " Will still prompt if there is unsaved text in the buffer.
 set autoread
@@ -94,16 +90,23 @@ filetype indent on      " load file-specific indentation
 " info).
 syntax enable
 
-if &term =~ "xterm\\|rxvt"
+"au CmdLineEnter * hi Normal ctermfg=lightgreen guifg=lightgreen
+"au CmdLineLeave * hi Normal ctermfg=white guifg=white
+
+autocmd GUIEnter * set vb t_vb= " for your GUI
+autocmd VimEnter * set vb t_vb=
+
+
+"if &term =~ "xterm\\|rxvt"
   " use an orange cursor in insert mode
-  let &t_SI = "\<Esc>]12;orange\x7"
+"  let &t_SI = "\<Esc>]12;orange\x7"
   " use a red cursor otherwise
-  let &t_EI = "\<Esc>]12;red\x7"
-  silent !echo -ne "\033]12;red\007"
+"  let &t_EI = "\<Esc>]12;red\x7"
+"  silent !echo -ne "\033]12;red\007"
   " reset cursor when vim exits
-  autocmd VimLeave * silent !echo -ne "\033]112\007"
+"  autocmd VimLeave * silent !echo -ne "\033]112\007"
   " use \003]12;gray\007 for gnome-terminal and rxvt up to version 9.21
-endif
+"endif
 
 " Viewer options: One may configure the viewer either by specifying a built-in
 " viewer method:
@@ -130,7 +133,20 @@ let g:vimtex_compiler_method = 'latexmk'
 " following line. The default is usually fine and is the symbol "\".
 let maplocalleader = ","
 
+hi cblue ctermbg=055 guibg=lightblue guifg=black ctermfg=black
+hi cpink ctermbg=305 guibg=hotpink guifg=black ctermfg=black
+hi cgreen ctermbg=084 guibg=lightgreen guifg=black ctermfg=black
+hi cyellow ctermbg=11 guibg=#FFFF00 guifg=black ctermfg=black
+call matchadd('cblue', '\B2_bat0\>')
+call matchadd('cpink', '\B3_bat0\>')
+call matchadd('cgreen', '\B1_bat0\>')
+call matchadd('cgreen', '\Received OGM2 packet via NB\>')
+call matchadd('cyellow','Adding route towards\>')
+call matchadd('cyellow','Changing route towards\>')
+
 " for cursor color
 let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
 let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
 set termguicolors
+set mouse=
+set tags+=./tags
