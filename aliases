@@ -83,14 +83,11 @@ alias va='source ./venv/bin/activate'
 alias ietf="cd ~/Github/ietf/gmail.ietf"
 alias bashconfig="vi ~/.bashrc"
 alias hub="cd ~/Github/"
+alias dot="cd ~/Github/dotfiles"
 alias ocn="cd ~/Github/IETF/ocn"
 alias fn="cd ~/Github/FRR/nest-topologies"
 alias ts='/home/kiran/Github/wshark-bin/run/tshark'
 alias g='cd /home/kiran/Github/'
 eg() { cd "/home/kiran/Github/"$@"/New-IP/examples"; }
-alias av1='ssh kiran@192.168.1.77'
-alias ai='ssh kiran@192.168.1.74'
-alias lab='ssh kiran@172.16.111.116'
-alias ww='cd /home/kiran/Github/avs-ns/scripts'
-alias c='cd /home/kiran/try/batavs/'
 #export sess='loginctl show-session $(loginctl | grep $(whoami) | awk '{print $1}') -p Type'
+source ~/Github/dotfiles/private_aliases

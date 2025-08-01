@@ -21,12 +21,12 @@ source ${DOTF}/aliases
 function vi
 {
 
-export BACKGROUND=$(xtermcontrol --get-bg)
-if [ "$BACKGROUND" == "rgb:0a0a/0e0e/1414" ]; then
-    env vim --cmd "let theme = 'dark'" $@
-else
-    env vim --cmd "let theme = 'light'" $@
-fi
+    export BACKGROUND=$(xtermcontrol --get-bg)
+    if [ "$BACKGROUND" == "rgb:1e1e/1e1e/2e2e" ]; then
+        env vim --cmd "let theme = 'dark'" $@
+    else
+        env vim --cmd "let theme = 'light'" $@
+    fi
 }
 export CSCOPE_EDITOR=vim
 eval "$(starship init bash)"
