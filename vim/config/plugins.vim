@@ -67,16 +67,15 @@ let Tlist_Use_Right_Window = 1 " place taglist window on the right
 let Tlist_Display_Prototype = 1 " show prototypes instead of tags
 " mapping to open taglist
 nmap <F7> :TlistToggle<CR>
-
-set background=light
+"
 if exists('theme') && theme == 'light'
   set background=light
   colorscheme snow
-  let g:airline_theme='base16_ia_light'
+  let g:airline_theme='random'
 else
   set background=dark
   colorscheme heroku
-  let g:airline_theme='base16_ia_dark'
+  let g:airline_theme='random'
 endif
 
 "if strftime('%S') >= 55 && strftime('%H') <59
@@ -87,6 +86,7 @@ endif
 "  let g:airline_theme='base16_ia_dark'
 "endif
 "colorscheme snow
+
 
 let NERDTreeIgnore=['\.rbc$', '\~$']
 
