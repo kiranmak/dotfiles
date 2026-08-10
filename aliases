@@ -22,7 +22,9 @@ alias .4='cd ../../../../'
 alias .5='cd ../../../../..'
 # install  colordiff package :)
 alias diff='colordiff'
-alias dnd='sudo ip -all netns delete'
+alias dnd='sudo pkill -f "test_frr.py"; sudo ip -all netns delete'
+alias jabra='sudo usbreset /dev/bus/usb/001/004'
+alias logi=' sudo usbreset /dev/bus/usb/006/004'
 
 #7: Make mount command output pretty and human readable format
 
@@ -84,8 +86,8 @@ alias ietf="cd ~/Github/ietf/gmail.ietf"
 alias bashconfig="vi ~/.bashrc"
 alias hub="cd ~/Github/"
 alias dot="cd ~/Github/dotfiles"
-alias ocn="cd ~/Github/IETF/ocn"
-alias fn="cd ~/Github/FRR/nest-topologies"
+alias bp="cd /data/CS336/llm_cs336/assignment1-basics/"
+alias msc="cd /data/MSc/s_work/evpn_proj; source .venv/bin/activate"
 alias ts='/home/kiran/Github/wshark-bin/run/tshark'
 alias g='cd /home/kiran/Github/'
 eg() { cd "/home/kiran/Github/"$@"/New-IP/examples"; }

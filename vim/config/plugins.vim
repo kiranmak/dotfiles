@@ -19,7 +19,6 @@ Plug 'vim-autoformat/vim-autoformat'
 "Plug 'yegappan/taglist'
 Plug 'preservim/tagbar'
 Plug '907th/vim-auto-save'
-Plug 'brookhong/cscope.vim'
 Plug 'szw/vim-tags'
 
 
