@@ -17,45 +17,38 @@ function module.apply_to_config(config)
     }
 
     config.keys = {
-        -- Turn off problematic default key bindings
-        { key = "p", mods = "CTRL|SHIFT", action = wezterm.action.DisableDefaultAssignment },
-        { key = "PageUp", mods = "CTRL", action = wezterm.action.DisableDefaultAssignment },
-        { key = "PageDown", mods = "CTRL", action = wezterm.action.DisableDefaultAssignment },
-        -- ============================================================
-        -- Keybindings
-        -- ============================================================
-        {
-          key = '|',
-          mods = 'CTRL|SHIFT',
-          action = wezterm.action.SplitHorizontal { domain = 'CurrentPaneDomain' },
+      { key = '\\', mods = 'LEADER', action = act.SplitPane { direction = 'Right' }, },
+      { key = '-', mods = 'LEADER', action = act.SplitPane { direction = 'Down' }, },
+      { key = 'm', mods = 'SHIFT|CTRL', action = wezterm.action({ EmitEvent = 'toggle-color-scheme' }), },
+      -- other settings...
+      { key = 'H', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Left', 5 } },
+      { key = 'J', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Down', 5 } },
+      { key = 'K', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Up', 5 } },
+      { key = 'L', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Right', 5 } },
+      { key = 'PageUp', mods = 'SHIFT', action = act.ScrollByPage(-0.5) },
+      { key = 'PageDown', mods = 'SHIFT', action = act.ScrollByPage(0.5) },
+      -- session restore, save, load --
+      { key = 's', mods = 'ALT', action = act({ EmitEvent=  "save_session" }),},
+      { key = 'l', mods = 'ALT', action = act({ EmitEvent=  "load_session" }),},
+      { key = 'r', mods = 'ALT', action = act({ EmitEvent="restore_session"}),},
+      -- rename tab interactively --
+       {
+        key = 'E',
+        mods = 'CTRL|SHIFT',
+        action = act.PromptInputLine {
+          description = 'Enter new name for tab',
+          initial_value = 'Fanapalli-Name',
+          action = wezterm.action_callback(function(window, pane, line)
+            -- line will be `nil` if they hit escape without entering anything
+            -- An empty string if they just hit enter
+            -- Or the actual line of text they wrote
+            if line then
+              window:active_tab():set_title(line)
+            end
+          end),
         },
-        {
-          key = '_', -- Shift + -
-          mods = 'CTRL|SHIFT',
-          action = wezterm.action.SplitVertical { domain = 'CurrentPaneDomain' },
-        },
-        {
-          key = '0',
-          mods = 'CTRL|SHIFT',
-          action = wezterm.action.CloseCurrentPane { confirm = true },
-        },
+      },
     }
-
-    for i = 1, 9 do
-        -- leader + number to activate that tab
-        table.insert(config.keys, {
-            key = tostring(i),
-            mods = "LEADER",
-            action = wezterm.action.ActivateTab(i - 1),
-        })
-
-        -- ALT + number to activate that tab
-        table.insert(config.keys, {
-            key = tostring(i),
-            mods = "ALT",
-            action = wezterm.action.ActivateTab(i - 1),
-        })
-    end
 end
 
 return module
