@@ -3,3 +3,5 @@
 ./search-light/
 ./vim/autoload/
 ./vim/site
+./wezterm
+ ./vim/vim-plug-plugins
