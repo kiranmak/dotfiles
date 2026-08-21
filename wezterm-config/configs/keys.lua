@@ -1,4 +1,5 @@
 local wezterm = require("wezterm")
+local appearance = require("configs.appearance")
 local act = wezterm.action
 
 local renameUtils = require("utils.rename")
@@ -6,8 +7,24 @@ local terminalUtils = require("utils.terminal")
 
 local module = {}
 
--- The suggested convention for making modules that update
--- the config is for them to export an `apply_to_config`
+-- 2. Updated custom event listener using the function
+wezterm.on('toggle-color-scheme', function(window, pane)
+  local overrides = window:get_config_overrides() or {}
+
+  -- If no override exists yet, look at the window's active core configuration scheme
+  local current_scheme = overrides.color_scheme or window:effective_config().color_scheme
+
+  -- Access the exported functions and variables from appearance.lua
+  if current_scheme == appearance.get_scheme_by_mode("Light") then
+    overrides.color_scheme = appearance.get_scheme_by_mode("Dark")
+  else
+    overrides.color_scheme = appearance.get_scheme_by_mode("Light")
+  end
+
+  window:set_config_overrides(overrides)
+end)
+
+
 -- function that accepts the config object.
 function module.apply_to_config(config)
     config.leader = {
@@ -17,9 +34,18 @@ function module.apply_to_config(config)
     }
 
     config.keys = {
-      { key = '\\', mods = 'LEADER', action = act.SplitPane { direction = 'Right' }, },
-      { key = '-', mods = 'LEADER', action = act.SplitPane { direction = 'Down' }, },
-      { key = 'm', mods = 'SHIFT|CTRL', action = wezterm.action({ EmitEvent = 'toggle-color-scheme' }), },
+       -- Split Right (Leader or Ctrl+Shift)
+      { key = '\\', mods = 'LEADER',      action = act.SplitPane { direction = 'Right' } },
+      { key = '\\', mods = 'CTRL|SHIFT',  action = act.SplitPane { direction = 'Right' } },
+
+      -- Split Down (Leader or Ctrl+Shift)
+      { key = '-',  mods = 'LEADER',      action = act.SplitPane { direction = 'Down' } },
+      { key = '-',  mods = 'CTRL|SHIFT',  action = act.SplitPane { direction = 'Down' } },
+
+      -- Toggle Color Scheme (Leader or Ctrl+Shift)
+      { key = 'm',  mods = 'LEADER',      action = act.EmitEvent('toggle-color-scheme') },
+      { key = 'm',  mods = 'CTRL|SHIFT',  action = act.EmitEvent('toggle-color-scheme') },
+
       -- other settings...
       { key = 'H', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Left', 5 } },
       { key = 'J', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Down', 5 } },
@@ -60,7 +86,7 @@ function module.apply_to_config(config)
           end
         end),
       },
-      { key = 'v', mods = 'CTRL', action = wezterm.action.PasteFrom 'Clipboard' },
+      --{ key = 'v', mods = 'CTRL', action = wezterm.action.Nop },
       { key = 'v', mods = 'SHIFT|CTRL', action = wezterm.action_callback(function(window, pane)
         window:perform_action(wezterm.action.SendKey{ key='v', mods='CTRL' }, pane) end),
       },

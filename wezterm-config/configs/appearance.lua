@@ -1,19 +1,28 @@
 local wezterm = require("wezterm")
 local module = {}
 
--- The suggested convention for making modules that update
--- the config is for them to export an `apply_to_config`
--- function that accepts the config object.
---
+-- Define these directly on the exported module table so other files can see them
+module.dark_scheme = "Catppuccin Mocha"
+module.light_scheme = 'Modus Operandi (Gogh)'
+
 function scheme_for_appearance(appearance)
   if appearance:find "Dark" then
-    return "Catppuccin Mocha"
+    return module.dark_scheme
   else
-    --return "Catppuccin Latte"
-    --return 'Mar (Gogh)'
-    return 'Modus Operandi (Gogh)'
+    return module.light_scheme
   end
 end
+
+-- Export this function as part of the module
+function module.get_scheme_by_mode(mode)
+  if mode == "Light" then
+    return module.light_scheme
+  elseif mode == "Dark" then
+    return module.dark_scheme
+  end
+  return nil
+end
+
 function depending_on_appearance(arg)
   local appearance = wezterm.gui.get_appearance()
   if appearance:find 'Dark' then
@@ -24,45 +33,30 @@ function depending_on_appearance(arg)
 end
 
 function module.apply_to_config(config)
-	config.initial_cols = 100
-
-	config.warn_about_missing_glyphs = false
+    config.initial_cols = 100
+    config.warn_about_missing_glyphs = false
     config.enable_wayland = false
     config.front_end = "Software"
     config.window_decorations = "RESIZE"
 
-    config.font = wezterm.font('JetBrains Mono NL',
-       { weight = 'DemiBold'}
-   )
-
-	config.font_size = 15
-	-- See: https://wezterm.org/colorschemes/index.html
-	--config.color_scheme = "Catppuccin Latte"
+    config.font = wezterm.font('JetBrains Mono NL', { weight = 'DemiBold'} )
+    config.font_size = 15
     config.color_scheme = scheme_for_appearance(wezterm.gui.get_appearance())
-    -- Set the cursor to 3 pixels thick
     config.cursor_thickness = "2px"
 
+    config.window_frame = {
+        active_titlebar_bg = "#a2dfe0",
+        inactive_titlebar_bg = "#152238",
+        font_size = 15.0,
+    }
 
-	config.window_frame = {
-		-- The overall background color of the tab bar when
-		-- the window is focused
-		active_titlebar_bg = "#a2dfe0",
-
-		-- The overall background color of the tab bar when
-		-- the window is not focused
-		inactive_titlebar_bg = "#152238",
-
-		-- The size of the font in the tab bar.
-		-- Default to 10.0 on Windows but 12.0 on other systems
-		font_size = 15.0,
-	}
-
-	config.window_padding = {
-		left = "0.02cell",
-		right = "0.0cell",
-		top = "0.02cell",
-		bottom = "0.02cell",
-	}
+    config.window_padding = {
+        left = "0.02cell",
+        right = "0.0cell",
+        top = "0.02cell",
+        bottom = "0.02cell",
+    }
 end
 
 return module
+
